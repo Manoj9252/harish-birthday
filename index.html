@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Harish's Birthday Bash! 🎉</title>
+    <title>Harish's Double Celebration! 🎓🎂</title>
     
     <!-- Premium Fonts & Scripts -->
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Montserrat:wght@300;400;700&family=Great+Vibes&display=swap" rel="stylesheet">
@@ -13,7 +13,7 @@
         :root {
             --gold: #d4af37;
             --gold-light: #f9e29c;
-            --dark: #050505;
+            --dark-blue: #0a0e14;
             --waze: #33ccff;
             --google: #4285F4;
             --whatsapp: #25D366;
@@ -22,7 +22,7 @@
         * { box-sizing: border-box; }
 
         body {
-            background-color: var(--dark);
+            background-color: var(--dark-blue);
             color: white;
             font-family: 'Montserrat', sans-serif;
             margin: 0;
@@ -32,46 +32,44 @@
             min-height: 100vh;
             padding: 15px;
             overflow-x: hidden;
-            /* Floating Decoration Background */
             background-image: 
-                radial-gradient(circle at 10% 10%, rgba(212, 175, 55, 0.15) 0%, transparent 20%),
-                radial-gradient(circle at 90% 90%, rgba(212, 175, 55, 0.15) 0%, transparent 20%);
+                radial-gradient(circle at 10% 10%, rgba(212, 175, 55, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 90%, rgba(212, 175, 55, 0.1) 0%, transparent 20%);
         }
 
-        /* Floating Balloon Decorations */
+        /* Floating Graduation Caps & Balloons */
         .decoration {
             position: fixed;
-            width: 100%;
-            height: 100%;
+            width: 100%; height: 100%;
             top: 0; left: 0;
             z-index: 0;
             pointer-events: none;
         }
-        .balloon {
+        .float-item {
             position: absolute;
-            background: linear-gradient(var(--gold-light), var(--gold));
-            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
-            width: 30px; height: 40px;
+            font-size: 25px;
             opacity: 0.2;
-            animation: floatUp 8s infinite ease-in;
+            animation: floatUp 10s infinite ease-in;
         }
         @keyframes floatUp {
-            0% { transform: translateY(110vh) rotate(0deg); }
-            100% { transform: translateY(-20vh) rotate(360deg); }
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
         }
 
-        /* The Card */
+        /* The Card Container */
         .card-container {
             position: relative;
             z-index: 10;
             width: 100%;
-            max-width: 380px;
+            max-width: 400px;
             padding: 4px; 
             background: linear-gradient(45deg, var(--gold), #fff, var(--gold), #fff);
             background-size: 300% 300%;
             animation: borderGlow 4s linear infinite;
-            border-radius: 25px;
-            box-shadow: 0 0 40px rgba(212, 175, 55, 0.4);
+            border-radius: 30px;
+            box-shadow: 0 0 50px rgba(212, 175, 55, 0.3);
         }
 
         @keyframes borderGlow {
@@ -81,41 +79,68 @@
         }
 
         .card {
-            background: #000;
-            border-radius: 22px;
-            padding: 30px 20px;
+            background: #050505;
+            border-radius: 26px;
+            padding: 35px 20px;
             text-align: center;
         }
 
-        .invitation-phrase {
-            font-family: 'Great Vibes', cursive;
+        .phrase-top {
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.75rem;
             color: var(--gold-light);
-            font-size: 1.8rem;
             margin-bottom: 5px;
-            line-height: 1.2;
+        }
+
+        .grad-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+            letter-spacing: 6px;
+            font-size: 0.9rem;
+            color: #fff;
+            margin-top: 15px;
         }
 
         h1 {
             font-family: 'Cinzel', serif;
-            font-size: 3.2rem;
-            margin: 5px 0;
+            font-size: 3.5rem;
+            margin: 0;
             color: var(--gold);
-            text-shadow: 0 0 10px rgba(212, 175, 55, 0.6);
+            text-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
         }
 
-        .sub-text {
-            text-transform: uppercase;
-            letter-spacing: 4px;
-            font-size: 0.75rem;
+        .class-of {
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            color: #fff;
+            letter-spacing: 3px;
             margin-bottom: 20px;
-            color: #ccc;
+        }
+
+        .and-his {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.8rem;
+            color: var(--gold-light);
+        }
+
+        .birthday-badge {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            color: #fff;
+            margin-bottom: 25px;
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 10px 0;
         }
 
         /* Responsive Timer */
         .timer-grid {
             display: flex;
             justify-content: space-between;
-            margin: 20px 0;
+            margin-bottom: 25px;
             gap: 8px;
         }
         .time-unit {
@@ -123,30 +148,33 @@
             background: rgba(212, 175, 55, 0.1);
             padding: 10px 2px;
             border-radius: 12px;
-            border: 1px solid rgba(212, 175, 55, 0.3);
+            border: 1px solid rgba(212, 175, 55, 0.2);
         }
         .time-unit span {
             display: block;
-            font-size: 1.2rem;
+            font-size: 1.3rem;
             font-weight: 700;
             color: var(--gold);
         }
-        .time-unit small { font-size: 0.55rem; text-transform: uppercase; }
+        .time-unit small { font-size: 0.55rem; text-transform: uppercase; opacity: 0.7; }
 
         .info-box {
-            background: rgba(255,255,255,0.05);
-            border-radius: 15px;
-            padding: 15px;
-            margin: 20px 0;
-            border-bottom: 2px solid var(--gold);
+            background: rgba(255,255,255,0.03);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: left;
+            border-left: 3px solid var(--gold);
         }
         .info-item {
-            margin: 8px 0;
+            margin: 10px 0;
             font-size: 0.9rem;
-            line-height: 1.4;
+            display: flex;
+            align-items: center;
+            gap: 15px;
         }
 
-        /* Action Buttons - Large and clear for mobile */
+        /* Buttons */
         .button-stack {
             display: flex;
             flex-direction: column;
@@ -155,15 +183,16 @@
 
         .action-btn {
             text-decoration: none;
-            padding: 16px;
+            padding: 18px;
             border-radius: 15px;
             font-weight: 700;
-            font-size: 0.95rem;
+            font-size: 1rem;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 12px;
             transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
         }
 
         .btn-google { background: var(--google); color: white; }
@@ -175,37 +204,43 @@
         }
 
         @keyframes pulse {
-            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
-            70% { transform: scale(1.02); box-shadow: 0 0 0 10px rgba(37, 211, 102, 0); }
-            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
         }
 
-        .btn-text-main { display: block; font-size: 1rem; }
-        .btn-text-sub { display: block; font-size: 0.65rem; font-weight: 400; opacity: 0.8; }
+        .btn-main-text { display: block; font-size: 1rem; }
+        .btn-sub-text { display: block; font-size: 0.65rem; font-weight: 400; opacity: 0.8; }
 
         .closing {
-            margin-top: 25px;
+            margin-top: 30px;
             font-family: 'Great Vibes', cursive;
-            font-size: 1.5rem;
+            font-size: 1.8rem;
             color: var(--gold-light);
         }
     </style>
 </head>
 <body>
 
-<!-- Floating Balloons -->
+<!-- Floating Decorations -->
 <div class="decoration">
-    <div class="balloon" style="left: 10%; animation-delay: 0s;"></div>
-    <div class="balloon" style="left: 30%; animation-delay: 2s;"></div>
-    <div class="balloon" style="left: 70%; animation-delay: 4s;"></div>
-    <div class="balloon" style="left: 85%; animation-delay: 1s;"></div>
+    <div class="float-item" style="left: 10%; animation-delay: 0s;">🎓</div>
+    <div class="float-item" style="left: 30%; animation-delay: 3s;">🎈</div>
+    <div class="float-item" style="left: 60%; animation-delay: 6s;">📜</div>
+    <div class="float-item" style="left: 85%; animation-delay: 2s;">🎂</div>
+    <div class="float-item" style="left: 20%; animation-delay: 8s;">🎓</div>
+    <div class="float-item" style="left: 75%; animation-delay: 5s;">✨</div>
 </div>
 
 <div class="card-container">
     <div class="card">
-        <div class="invitation-phrase">Your presence would make the celebration truly special!</div>
-        <h1>HARISH</h1>
-        <div class="sub-text">Is Turning 21 This Year</div>
+        <div class="phrase-top">Please join us to celebrate</div>
+        <div class="grad-title">THE GRADUATE</div>
+        <h1>Hariss Kummar A/L Thinesh Kumar</h1>
+        <div class="class-of">Class of 2026</div>
+        
+        <div class="and-his">and his</div>
+        <div class="birthday-badge">21st BIRTHDAY</div>
 
         <!-- Countdown -->
         <div class="timer-grid">
@@ -217,9 +252,9 @@
 
         <!-- Details -->
         <div class="info-box">
-            <div class="info-item">📅 <b>17th March 2026 (Tuesday)</b></div>
-            <div class="info-item">⏰ <b>Celebration starts at 7:30 PM</b></div>
-            <div class="info-item">📍 <b>At Devi's House - 20, Jalan Serunai 15, Taman Klang Jaya, 41200 Klang, Selangor</b></div>
+            <div class="info-item"><span>📅</span> <b>17th February 2026 (Tuesday)</b></div>
+            <div class="info-item"><span>⏰</span> <b>Celebrations begin at 7:30 PM</b></div>
+            <div class="info-item"><span>📍</span> <b>At Devi's House - 20, Jalan Serunai 15, Taman Klang Jaya, 41200 Klang, Selangor</b></div>
         </div>
 
         <!-- Action Buttons -->
@@ -228,53 +263,53 @@
             <a href="https://maps.app.goo.gl/9kT6AZ7HT5mtPQQt7" class="action-btn btn-google" target="_blank">
                 <span style="font-size: 1.5rem;">📍</span>
                 <div style="text-align: left;">
-                    <span class="btn-text-main">Google Maps</span>
-                    <span class="btn-text-sub">Click to see location</span>
+                    <span class="btn-main-text">Google Maps</span>
+                    <span class="btn-sub-text">View Location Map</span>
                 </div>
             </a>
 
             <a href="https://www.waze.com/en/live-map/directions/my/selangor/klang/jalan-serunai-15?place=EjFKYWxhbiBTZXJ1bmFpIDE1LCA0MTIwMCBLbGFuZywgU2VsYW5nb3IsIE1hbGF5c2lhIi4qLAoUChIJfRYRk5OszTERHa-TQ5ja5b8SFAoSCc-B_k9MU8wxERRF1S939WHr" class="action-btn btn-waze" target="_blank">
                 <span style="font-size: 1.5rem;">🚙</span>
                 <div style="text-align: left;">
-                    <span class="btn-text-main">Waze Navigation</span>
-                    <span class="btn-text-sub">Click to drive there</span>
+                    <span class="btn-main-text">Waze Navigation</span>
+                    <span class="btn-sub-text">Start Driving Now</span>
                 </div>
             </a>
 
-            <a href="https://wa.me/60192282976?text=I'm coming to celebrate your birthday, Harish! 🎂" class="action-btn btn-whatsapp">
+            <a href="https://wa.me/60192282976?text=Hi Harish! I'm coming to celebrate your Graduation and 21st Birthday! 🎉" class="action-btn btn-whatsapp">
                 <span style="font-size: 1.5rem;">💬</span>
                 <div style="text-align: left;">
-                    <span class="btn-text-main">RSVP via WhatsApp</span>
-                    <span class="btn-text-sub">Click to text</span>
+                    <span class="btn-main-text">Confirm RSVP</span>
+                    <span class="btn-sub-text">Let us know you're coming</span>
                 </div>
             </a>
 
         </div>
 
-        <div class="closing">Can't wait to see you!</div>
+        <div class="closing">A Milestone Worth Celebrating!</div>
     </div>
 </div>
 
 <script>
-    // 1. MEGA CONFETTI SYSTEM
-    function fireConfetti() {
-        var duration = 3 * 1000;
+    // MEGA SIDE-CANNON CONFETTI
+    function fireMegaConfetti() {
+        var duration = 4 * 1000;
         var end = Date.now() + duration;
 
         (function frame() {
             confetti({
-                particleCount: 3,
+                particleCount: 4,
                 angle: 60,
                 spread: 55,
                 origin: { x: 0 },
-                colors: ['#d4af37', '#ffffff']
+                colors: ['#d4af37', '#ffffff', '#0a0e14']
             });
             confetti({
-                particleCount: 3,
+                particleCount: 4,
                 angle: 120,
                 spread: 55,
                 origin: { x: 1 },
-                colors: ['#d4af37', '#ffffff']
+                colors: ['#d4af37', '#ffffff', '#0a0e14']
             });
 
             if (Date.now() < end) {
@@ -283,13 +318,13 @@
         }());
     }
 
-    // Fire on load and again every 15 seconds for "Party Vibes"
     window.onload = function() {
-        fireConfetti();
-        setInterval(fireConfetti, 15000);
+        fireMegaConfetti();
+        // Repeat the mega burst every 20 seconds
+        setInterval(fireMegaConfetti, 20000);
     };
 
-    // 2. Countdown Logic
+    // COUNTDOWN LOGIC (Set to March 17, 2026)
     const targetDate = new Date("February 17, 2026 19:30:00").getTime();
 
     setInterval(function() {
