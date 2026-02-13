@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Harish's Double Celebration! 🎓🎂</title>
+    <title>Hariss's Double Celebration! 🎓🎂</title>
     
     <!-- Premium Fonts & Scripts -->
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Montserrat:wght@300;400;700&family=Great+Vibes&display=swap" rel="stylesheet">
@@ -28,34 +28,37 @@
             margin: 0;
             display: flex;
             justify-content: center;
-            align-items: center;
+            align-items: flex-start; 
             min-height: 100vh;
-            padding: 15px;
+            padding: 40px 15px 100px 15px; 
             overflow-x: hidden;
+            overflow-y: auto;
             background-image: 
                 radial-gradient(circle at 10% 10%, rgba(212, 175, 55, 0.1) 0%, transparent 20%),
                 radial-gradient(circle at 90% 90%, rgba(212, 175, 55, 0.1) 0%, transparent 20%);
         }
 
-        /* Floating Graduation Caps & Balloons */
-        .decoration {
+        /* Decoration Layer */
+        #decoration-layer {
             position: fixed;
             width: 100%; height: 100%;
             top: 0; left: 0;
             z-index: 0;
             pointer-events: none;
         }
+
         .float-item {
             position: absolute;
-            font-size: 25px;
-            opacity: 0.2;
-            animation: floatUp 10s infinite ease-in;
+            opacity: 0;
+            bottom: -50px;
+            animation: floatUp linear infinite;
         }
+
         @keyframes floatUp {
-            0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
-            10% { opacity: 0.3; }
-            90% { opacity: 0.3; }
-            100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.2; }
+            90% { opacity: 0.2; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
         }
 
         /* The Card Container */
@@ -105,10 +108,11 @@
 
         h1 {
             font-family: 'Cinzel', serif;
-            font-size: 3.5rem;
-            margin: 0;
+            font-size: 2.2rem;
+            margin: 10px 0;
             color: var(--gold);
             text-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+            line-height: 1.2;
         }
 
         .class-of {
@@ -170,7 +174,7 @@
             margin: 10px 0;
             font-size: 0.9rem;
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             gap: 15px;
         }
 
@@ -218,18 +222,52 @@
             font-size: 1.8rem;
             color: var(--gold-light);
         }
+
+        /* SCROLL INDICATOR ICON */
+        #scroll-indicator {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            text-align: center;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+        }
+        .chevron {
+            display: block;
+            width: 25px;
+            height: 25px;
+            border-right: 4px solid var(--gold);
+            border-bottom: 4px solid var(--gold);
+            transform: rotate(45deg);
+            margin: 0 auto;
+            animation: bounce 2s infinite;
+        }
+        .scroll-text {
+            font-size: 9px;
+            letter-spacing: 3px;
+            color: var(--gold-light);
+            text-transform: uppercase;
+            display: block;
+            margin-top: 15px;
+            opacity: 0.8;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0) rotate(45deg); }
+            40% { transform: translateY(-10px) rotate(45deg); }
+            60% { transform: translateY(-5px) rotate(45deg); }
+        }
     </style>
 </head>
 <body>
 
-<!-- Floating Decorations -->
-<div class="decoration">
-    <div class="float-item" style="left: 10%; animation-delay: 0s;">🎓</div>
-    <div class="float-item" style="left: 30%; animation-delay: 3s;">🎈</div>
-    <div class="float-item" style="left: 60%; animation-delay: 6s;">📜</div>
-    <div class="float-item" style="left: 85%; animation-delay: 2s;">🎂</div>
-    <div class="float-item" style="left: 20%; animation-delay: 8s;">🎓</div>
-    <div class="float-item" style="left: 75%; animation-delay: 5s;">✨</div>
+<div id="decoration-layer"></div>
+
+<!-- Floating Scroll Icon -->
+<div id="scroll-indicator">
+    <div class="chevron"></div>
+    <span class="scroll-text">Scroll Down</span>
 </div>
 
 <div class="card-container">
@@ -276,7 +314,7 @@
                 </div>
             </a>
 
-            <a href="https://wa.me/60192282976?text=Hi Harish! I'm coming to celebrate your Graduation and 21st Birthday! 🎉" class="action-btn btn-whatsapp">
+            <a href="https://wa.me/60192282976?text=Hi Hariss! I'm coming to celebrate your Graduation and 21st Birthday! 🎉" class="action-btn btn-whatsapp">
                 <span style="font-size: 1.5rem;">💬</span>
                 <div style="text-align: left;">
                     <span class="btn-main-text">Confirm RSVP</span>
@@ -291,7 +329,7 @@
 </div>
 
 <script>
-    // MEGA SIDE-CANNON CONFETTI
+    // 1. MEGA SIDE-CANNON CONFETTI
     function fireMegaConfetti() {
         var duration = 4 * 1000;
         var end = Date.now() + duration;
@@ -318,13 +356,42 @@
         }());
     }
 
+    // 2. BACKGROUND DECORATION GENERATOR
+    function createDecorations() {
+        const container = document.getElementById('decoration-layer');
+        const items = ['🎓', '📜', '🎓', '📜', '🎈', '✨', '🎓', '📜'];
+        
+        for (let i = 0; i < 45; i++) {
+            const el = document.createElement('div');
+            el.className = 'float-item';
+            el.innerText = items[Math.floor(Math.random() * items.length)];
+            
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.fontSize = (Math.random() * 20 + 20) + 'px'; 
+            el.style.animationDuration = (Math.random() * 5 + 7) + 's'; 
+            el.style.animationDelay = (Math.random() * 10) + 's';
+            
+            container.appendChild(el);
+        }
+    }
+
+    // Handle Scroll Icon Visibility
+    window.onscroll = function() {
+        var indicator = document.getElementById('scroll-indicator');
+        if (window.scrollY > 100) {
+            indicator.style.opacity = "0";
+        } else {
+            indicator.style.opacity = "1";
+        }
+    };
+
     window.onload = function() {
         fireMegaConfetti();
-        // Repeat the mega burst every 20 seconds
+        createDecorations();
         setInterval(fireMegaConfetti, 20000);
     };
 
-    // COUNTDOWN LOGIC (Set to March 17, 2026)
+    // 3. COUNTDOWN LOGIC (Set to Feb 17, 2026)
     const targetDate = new Date("February 17, 2026 19:30:00").getTime();
 
     setInterval(function() {
